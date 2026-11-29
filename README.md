@@ -1,12 +1,15 @@
-# `brigade` (`HJBrigade`) — Antigravity Ramsey Theory & Lean 4 Research Workbench
+# `brigade` (`HJBrigade`) — Neuro-Symbolic Ramsey Theory & Lean 4 Workbench
 
 [![CI](https://github.com/ysmouhib/brigade/actions/workflows/ci.yml/badge.svg)](https://github.com/ysmouhib/brigade/actions/workflows/ci.yml)
 [![Lean 4.35.0](https://img.shields.io/badge/Lean-4.35.0-blue.svg)](lean-toolchain)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-`brigade` is an Antigravity-native, self-contained **Lean 4.35.0** formalization library (`HJBrigade`), combinatorial certificate compiler, parameter-sweep explorer, and neuro-symbolic proving workbench for **Ramsey Theory** — spanning **Hales–Jewett**, **Multidimensional Hales–Jewett**, **Van der Waerden**, **Schur's Theorem**, **Graph & Multicolor Ramsey Numbers**, **Density Hales–Jewett (`DHJ`)**, and **Moser Numbers** over $[3]^d$.
+> [!NOTE]
+> **Exploratory Research Prototype:** `brigade` is an experimental neuro-symbolic testbed (implementation accelerated with AI coding tools) exploring how LLM proof proposals can be gated strictly by the **Lean 4.35.0** kernel (`zero sorry`, `zero native_decide`, full `#print axioms` audit). For the canonical mathematical certificate repositories accompanying my arXiv preprints, see [`hj-certificates`](https://github.com/ysmouhib/hj-certificates) and [`hj-vdw-reproducibility`](https://github.com/ysmouhib/hj-vdw-reproducibility).
 
-It features **183 kernel-verified Lean 4 theorems across 19 modules** (zero Mathlib dependency, zero `sorry`, zero `native_decide`), a parameterizable DPLL reflection checker (`HyperCert`), an interactive discovery log (`research/DISCOVERIES.md`), Antigravity workspace skills (`.agents/skills/`), and a zero-dependency **stdio MCP server** (`python -m brigade mcp`).
+`brigade` is a self-contained **Lean 4.35.0** formalization library (`HJBrigade`), combinatorial certificate compiler, parameter-sweep explorer, and neuro-symbolic proving workbench for **Ramsey Theory** — spanning **Hales–Jewett**, **Multidimensional Hales–Jewett**, **Van der Waerden**, **Schur's Theorem**, **Graph & Multicolor Ramsey Numbers**, **Density Hales–Jewett (`DHJ`)**, and **Moser Numbers** over $[3]^d$.
+
+It includes **183 kernel-verified Lean 4 theorems across 19 modules** (zero Mathlib dependency, zero `sorry`, zero `native_decide`), a parameterizable DPLL reflection checker (`HyperCert`), an interactive discovery log (`research/DISCOVERIES.md`), and a zero-dependency **stdio MCP server** (`python -m brigade mcp`).
 
 ---
 
@@ -32,10 +35,10 @@ Every exported theorem passes static linting (`I4`) and `#print axioms` (`I2`), 
 
 ---
 
-## Using `brigade` Daily with Antigravity
+## Quick Start & MCP Server
 
-### 1. Register as an Antigravity MCP Server
-Point Antigravity's MCP configuration at `brigade` (template in [mcp_config.example.json](mcp_config.example.json)):
+### 1. Register as a Standard MCP Server
+Point any Model Context Protocol (MCP) client at `brigade` (template in [mcp_config.example.json](mcp_config.example.json)):
 
 ```json
 {
@@ -56,8 +59,6 @@ Exposed MCP tools:
 - `brigade_explore` — sweep Ramsey parameter ranges and inspect witness symmetry/periodicity
 - `brigade_audit_repo` — audit the repository's theorems and axiom compliance
 - `brigade_lab_note` — read and append entries to [research/DISCOVERIES.md](research/DISCOVERIES.md)
-
-Workspace skills under [.agents/skills/](.agents/skills/ramsey-research/SKILL.md) guide Antigravity automatically through daily proof exploration and certificate compression.
 
 ### 2. Build, Audit & Test Everything
 
@@ -102,7 +103,6 @@ python scripts/run_cli.py prove "Prove GraphRamseyUpper 9 3 4"
 - `HJBrigade/Density/`: `Sperner.lean`, `Slice9.lean`, `Fujimura.lean`, `ExactDHJ.lean`, `Moser.lean`
 - `HJBrigade/Certificates/`: `CertTree.lean`, `HypergraphCert.lean`
 - `brigade/`: `lean_verifier.py`, `skeptic_hj.py`, `hypergraph.py`, `density_hj.py`, `explorer.py`, `blueprint.py`, `library_index.py`, `mcp_server.py`, `orchestrator.py`, `bench.py`, `cli.py`, `llm.py`, `agents.py`, `prompts.py`, `models.py`
-- `.agents/skills/`: `ramsey-research/SKILL.md`, `hypergraph-certificates/SKILL.md`
 - `research/`: `DISCOVERIES.md`, `notes.jsonl`
 - `benchmarks/`: `hj_suite.jsonl` (22-problem benchmark suite)
 - `docs/`: [MATHLIB_BRIDGE.md](docs/MATHLIB_BRIDGE.md), [RESEARCH_ROADMAP.md](docs/RESEARCH_ROADMAP.md)
@@ -117,7 +117,3 @@ python scripts/run_cli.py prove "Prove GraphRamseyUpper 9 3 4"
 2. **I2 (Whole-File Re-Check & Axiom Audit)**: Acceptance requires full compilation plus `#print axioms` confirming all dependencies lie inside `{propext, Classical.choice, Quot.sound}`.
 3. **I3 (Statement Pinning)**: Statements lock after `trace_state; sorry` elaboration in `check_statement`; provers can only emit tactic bodies after `:= by`.
 4. **I4 (Static Linter)**: Proof bodies are rejected pre-Lean if they contain `sorry`, `admit`, `axiom`, `native_decide`, `sorryAx`, `unsafe`, `opaque`, `partial`, `@[implemented_by`, `@[extern`, `@[csimp`, `Lean.ofReduceBool`, or `Lean.trustCompiler` (ignoring `--`, nested `/- ... -/` comments, and character literals like `'"'`).
-
-## Contributing & Further Research
-
-See [CONTRIBUTING.md](CONTRIBUTING.md), [docs/RESEARCH_ROADMAP.md](docs/RESEARCH_ROADMAP.md), and [research/DISCOVERIES.md](research/DISCOVERIES.md) for contributor guidelines and current open frontiers ($W(3,3)\le 27$, $\mathrm{HasMonoSchur}\; 45\; 4$ / $S(4)=44$, $R(4,5)=25$, $c'_{4,3}=43$, $c_{5,3}=150$, $HJ(3,3)$ and $HJ(4,2)$ upper bounds, asymptotic `DHJ(3)`). Citation metadata is provided in [CITATION.cff](CITATION.cff).

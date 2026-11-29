@@ -446,7 +446,7 @@ def build_parser() -> argparse.ArgumentParser:
     plab_add.add_argument("--theorem", default="")
     plab_add.add_argument("--evidence", default="")
 
-    sub.add_parser("mcp", help="Run Antigravity stdio JSON-RPC 2.0 MCP server")
+    sub.add_parser("mcp", help="Run stdio JSON-RPC 2.0 MCP server")
 
     pbl = sub.add_parser("blueprint", help="Extract sorry goals, premise hints, and axiom status for a Lean file")
     pbl.add_argument("file")

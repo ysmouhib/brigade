@@ -1,4 +1,4 @@
-"""Zero-dependency JSON-RPC 2.0 stdio MCP server exposing brigade as a daily Antigravity toolset."""
+"""Zero-dependency JSON-RPC 2.0 stdio MCP server exposing brigade as a Lean 4 research toolset."""
 
 from __future__ import annotations
 

@@ -13,3 +13,6 @@ __pycache__/
 *.hash
 .env
 .brigade_ledger.json
+AGENTS.md
+CLAUDE.md
+.agents/
